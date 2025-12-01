@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-S - Nossos Serviços</title>
+    
+    <!-- Inclui o Tailwind CSS para estilização fácil e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* CSS Personalizado para o Efeito de Letreiro Digital (Glow) */
+        .marquee-glow {
+            text-shadow: 0 0 7px rgba(79, 140, 255, 0.7), 0 0 10px rgba(79, 140, 255, 0.5); 
+        }
+        /* Estilo para os segmentos da barra de carregamento */
+        .loading-segment {
+            width: calc(100% / 10 - 2px); 
+            height: 100%;
+            background-color: #4B5563; 
+            transition: background-color 0.2s ease-out; 
+        }
+        .loading-segment.active {
+            background-color: #FFFFFF; 
+        }
+        /* Animação de pulo */
+        .animate-bounce-text {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-5%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+        /* Transição suave para troca de conteúdo */
+        .fade-content {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased bg-gradient-to-br from-gray-900 to-indigo-900 text-white">
+
+    <!-- CABEÇALHO (HEADER) -->
+    <header class="fixed top-0 left-0 w-full bg-gray-900/90 backdrop-blur-sm shadow-xl z-10 border-b border-indigo-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="text-2xl font-extrabold text-gray-800">
+                <a href="index.html" class="block">
+                    <img src="logooficial.png" 
+                         alt="Logotipo do Meu Site" 
+                         class="h-10 w-auto rounded-md shadow-lg shadow-indigo-500/30"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x40/cccccc/000000?text=Logo+Fallback';"
+                    />
+                </a>
+            </div>
+            <nav class="flex space-x-4">
+                <a href="index.html" class="text-white hover:text-indigo-300 font-medium px-3 py-2 rounded-lg transition duration-150 hover:bg-gray-800">Home</a>
+                <a href="Servicos.html" class="text-indigo-300 font-bold px-3 py-2 rounded-lg transition duration-150 bg-gray-800 border-b-2 border-indigo-500">Serviços</a>
+                <a href="Sobrenos.html" class="text-white hover:text-indigo-300 font-medium px-3 py-2 rounded-lg transition duration-150 hover:bg-gray-800">Sobre Nós</a>
+                <a href="Contato.html" class="text-white hover:text-indigo-300 font-medium px-3 py-2 rounded-lg transition duration-150 hover:bg-gray-800">Contato</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-8 min-h-screen">
+        
+        <!-- TÍTULO DE DESTAQUE -->
+        <section class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4">
+                Nossos <span class="text-indigo-400 marquee-glow">Serviços</span>
+            </h1>
+            <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                Descubra como a Neo-S pode dar um "Save" no seu projeto digital.
+            </p>
+        </section>
+
+        <!-- 1. SEÇÃO INTERATIVA DE RESULTADOS (ROBÔ) -->
+        <section id="servicos-interativos" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-12 border-b border-gray-700 mb-12">
+            <!-- COLUNA ESQUERDA -->
+            <div class="space-y-8 lg:sticky lg:top-32">
+                <h2 class="text-4xl font-bold leading-tight text-white">
+                    Transformamos suas ideias em soluções digitais <span class="text-indigo-400">inovadoras</span> que impulsionam o crescimento da sua marca.
+                </h2>
+                <p class="text-lg text-gray-200 leading-relaxed">
+                    Na Neo-S, entendemos que o universo digital é um campo vasto de oportunidades. Nosso compromisso é ir além do básico, oferecendo <strong class="text-white">soluções tecnológicas estratégicas</strong>. Explore nossos serviços e descubra como podemos ser o "Save" que seu negócio precisa.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button onclick="updateResult('sites')" id="btn-sites" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-full text-xl font-bold text-white transition duration-300 transform hover:scale-105 shadow-xl shadow-indigo-500/30 active:bg-indigo-800 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">Desenvolvimento de Sites</button>
+                    <button onclick="updateResult('sistemas')" id="btn-sistemas" class="px-6 py-3 bg-gray-700 hover:bg-indigo-700 rounded-full text-xl font-bold text-white transition duration-300 transform hover:scale-105 shadow-lg active:bg-indigo-800 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">Sistemas</button>
+                    <button onclick="updateResult('marca')" id="btn-marca" class="px-6 py-3 bg-gray-700 hover:bg-indigo-700 rounded-full text-xl font-bold text-white transition duration-300 transform hover:scale-105 shadow-lg active:bg-indigo-800 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">Análise de Banco de Dados</button>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA (ROBÔ) -->
+            <div class="bg-gray-800/80 p-8 rounded-2xl border border-indigo-700/50 shadow-2xl backdrop-blur-sm">
+                <h3 id="service-title" class="text-2xl font-extrabold text-indigo-400 mb-6 text-center">Selecione um serviço ao lado para simular o impacto.</h3>
+                <div id="result-box" class="transition-opacity duration-700 ease-in opacity-0">
+                    <div class="mb-6">
+                        <div class="flex justify-end items-center mb-2">
+                            <p id="result-text" class="text-xl font-bold text-white"></p>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-md h-4 flex items-center justify-between p-0.5 space-x-0.5">
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                            <div class="loading-segment rounded-sm"></div>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-indigo-700/50">
+                        <h4 class="text-xl font-semibold text-white mb-3">Vantagem Detalhada:</h4>
+                        <p id="advantage-text" class="text-gray-200 leading-relaxed italic">O resultado da sua escolha será exibido aqui.</p>
+                    </div>
+                </div>
+                <div id="welcome-message" class="text-center py-10">
+                    <p class="text-6xl font-extrabold text-indigo-400 animate-bounce-text mb-4">Neo-S</p>
+                    <p class="text-white font-semibold">Clique em uma das opções ao lado para saber sobre nosso serviço</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NOVA SEÇÃO: COMO FUNCIONA (PROCESSO) - AGORA SÓ TEXTO -->
+        <section id="como-funciona" class="py-12 md:py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">Como funciona?</h2>
+                
+                <!-- Botões de Navegação do Processo -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="updateProcess('sites')" id="proc-btn-sites" class="px-8 py-3 bg-indigo-600 rounded-full text-lg font-bold text-white shadow-lg transform scale-105 transition duration-300">Desenvolvimento de Sites</button>
+                    <button onclick="updateProcess('sistemas')" id="proc-btn-sistemas" class="px-8 py-3 bg-gray-700 hover:bg-indigo-600 rounded-full text-lg font-bold text-white shadow-lg transition duration-300">Sistemas</button>
+                    <button onclick="updateProcess('marca')" id="proc-btn-marca" class="px-8 py-3 bg-gray-700 hover:bg-indigo-600 rounded-full text-lg font-bold text-white shadow-lg transition duration-300">Análise de Banco de Dados</button>
+                </div>
+            </div>
+
+            <!-- Conteúdo do Processo (TEXTO CENTRALIZADO) -->
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- Container Principal com as Etapas do Processo -->
+                <div id="process-text-container" class="fade-content space-y-6 bg-gray-800/50 p-8 rounded-2xl border border-gray-700 shadow-xl">
+                    <!-- Conteúdo será inserido via JS -->
+                    <p class="text-lg text-gray-300 text-center">Selecione uma categoria acima para ver nossas etapas de trabalho detalhadas.</p>
+                </div>
+
+            </div>
+        </section>
+<!-- 2.1 NOVA SEÇÃO: ALGUNS DE NOSSOS SERVIÇOS -->
+<section id="projetos" class="py-20 border-t border-gray-800 mt-16">
+    <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-16">
+        Alguns de <span class="text-indigo-400">nossos serviços</span>
+    </h2>
+
+    <div class="space-y-24">
+
+        <!-- PROJETO 1 -->
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <img src="Laços.png"
+                 alt="Projeto 1"
+                 class="rounded-2xl shadow-xl shadow-indigo-600/20 border border-indigo-700/40 w-full md:w-1/3">
+
+            <div class="md:w-2/3 space-y-4">
+                <h3 class="text-3xl font-bold text-indigo-400">Laços</h3>
+                <p class="text-gray-300 text-lg leading-relaxed">
+                    um sistema de gerenciamento de cuidadores de idosos, projetado para facilitar a conexão entre cuidadores e famílias que necessitam de assistência.
+                </p>
+                <a href="../Laços/index.html" class="text-indigo-400 font-semibold hover:text-indigo-300 underline">
+                    Acessar o projeto
+                </a>
+            </div>
+        </div>
+
+        <!-- PROJETO 2 -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+            <img src="lc.png"
+                 alt="Projeto 2"
+                 class=" w-full md:w-1/3">
+
+            <div class="md:w-2/3 space-y-4">
+                <h3 class="text-3xl font-bold text-indigo-400">LittleCloud</h3>
+                <p class="text-gray-300 text-lg leading-relaxed">
+                    um edutaiment com foco no ensino de programação na nuvem para crianças de 3 a 7 anos de idade.
+                </p>
+                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300 underline">
+                    Acessar o projeto
+                </a>
+            </div>
+        </div>
+
+</section>
+
+
+
+        <!-- 3. NOVA SEÇÃO: CTA FINAL -->
+        <section class="py-16 text-center bg-gradient-to-r from-gray-800 to-indigo-900/50 rounded-3xl border border-indigo-500/30 shadow-2xl mt-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 px-4">
+                Se interessou ou tem dúvidas? Fale conosco.
+            </h2>
+            <p class="text-gray-300 mb-8 max-w-2xl mx-auto px-4">
+                Nossa equipe está pronta para entender seu projeto e apresentar a melhor solução.
+            </p>
+            <a href="Contato.html" class="inline-flex items-center justify-center px-10 py-4 text-lg font-bold text-indigo-900 bg-white rounded-full hover:bg-indigo-50 transition duration-300 transform hover:scale-105 shadow-lg shadow-white/20">
+                Entrar em contato
+                <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-5.65-5.65 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ (MANTIDO) -->
+    <footer class="bg-gray-900 border-t border-indigo-700/50 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-indigo-800 pb-8 mb-8">
+                <div class="space-y-4">
+                    <img src="logooficial.png" alt="Logo" class="h-10 w-auto rounded-md" onerror="this.onerror=null; this.src='https://placehold.co/120x40/cccccc/000000?text=Logo+Fallback';"/>
+                    <p class="text-xl font-extrabold text-indigo-400 marquee-glow">Dá um Save</p>
+                    <p class="text-gray-400 text-sm">© 2024 Neo-S.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Navegação</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-indigo-400">Home</a></li>
+                        <li><a href="Servicos.html" class="text-indigo-400 font-semibold">Serviços</a></li>
+                        <li><a href="Sobrenos.html" class="text-gray-400 hover:text-indigo-400">Sobre Nós</a></li>
+                        <li><a href="Contato.html" class="text-gray-400 hover:text-indigo-400">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Fale Conosco</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-2"><a href="mailto:Neos@gmail.com" class="text-gray-400 hover:text-indigo-400 text-sm">Neos@gmail.com</a></div>
+                        <div class="flex items-center space-x-2"><a href="tel:+5511964590658" class="text-gray-400 hover:text-indigo-400 text-sm">(11) 96459-0658</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Siga-nos</h4>
+                    <div class="flex space-x-4">
+                       <a href="#" class="text-gray-400 hover:text-indigo-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                       <a href="#" class="text-gray-400 hover:text-indigo-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+                       <a href="#" class="text-gray-400 hover:text-indigo-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.6.8 9.6 3 5c2.3 3.3 5.4 5.3 8 5-2.7-2.6-4.9-5.4-5-8.4h.1c2 1.4 4 2.1 6 2.1 4.5 0 8-3.2 8-8s-3.5-8-8-8c-2.4 0-4.6 1.4-6 3.4-3.1 4.5-5.8 7.3-8 10.4-1.2 1.8-1.9 3.8-1.9 6h.1c0 6.6 6.3 12 14 12 5.5 0 10.3-2.9 13.8-7.3-4.5 0-8.5-2.2-11-6.8z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm mt-4">Desenvolvido com 💜 por Neo-S.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- LÓGICA SEÇÃO 1: ROBÔ (MANTIDA) ---
+        const serviceData = {
+            'sites': { title: 'Criação de Sites Profissionais', percentage: '100%', result: 'Presença Digital Otimizada', advantage: 'Desenvolvemos websites modernos, responsivos e de alta performance. SEO otimizado e design intuitivo para converter visitantes em clientes.' },
+            'sistemas': { title: 'Desenvolvimento de Sistemas', percentage: '100%', result: 'Automação e Inteligência', advantage: 'Sistemas personalizados (CRM, ERP) para automatizar tarefas, reduzir custos e fornecer dados estratégicos para sua empresa.' },
+            'marca': { title: 'Criação de Marca', percentage: '100%', result: 'Autoridade e Conexão', advantage: 'Identidade visual estratégica que ressoa com seu público. Logotipo, tom de voz e design para solidificar sua liderança no mercado.' }
+        };
+
+        function updateResult(serviceKey) {
+            const data = serviceData[serviceKey];
+            const resultBox = document.getElementById('result-box');
+            const welcomeMessage = document.getElementById('welcome-message');
+            const loadingSegments = document.querySelectorAll('.loading-segment');
+            
+            document.querySelectorAll('#servicos-interativos button').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'shadow-indigo-500/50');
+                btn.classList.add('bg-gray-700');
+            });
+            document.getElementById(`btn-${serviceKey}`).classList.remove('bg-gray-700');
+            document.getElementById(`btn-${serviceKey}`).classList.add('bg-indigo-600', 'shadow-indigo-500/50');
+
+            resultBox.classList.add('opacity-0');
+            welcomeMessage.classList.add('hidden');
+            loadingSegments.forEach(segment => segment.classList.remove('active'));
+
+            document.getElementById('service-title').textContent = data.title;
+            document.getElementById('result-text').textContent = "Carregando..."; 
+            document.getElementById('advantage-text').textContent = "Processando dados...";
+
+            let segmentIndex = 0;
+            const interval = setInterval(() => {
+                if (segmentIndex < loadingSegments.length) {
+                    loadingSegments[segmentIndex].classList.add('active');
+                    segmentIndex++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('result-text').innerHTML = `<span class="text-3xl font-extrabold text-white">${data.percentage}</span> de ${data.result}`;
+                        document.getElementById('advantage-text').textContent = data.advantage;
+                        resultBox.classList.remove('opacity-0');
+                        resultBox.classList.add('opacity-100');
+                    }, 200);
+                }
+            }, 100);
+        }
+
+        // --- NOVA LÓGICA SEÇÃO 2: PROCESSO (COMO FUNCIONA) - GIF REMOVIDO ---
+        const processData = {
+            'sites': {
+                steps: [
+                    { title: "1. Estruturação Semântica (HTML)", desc: "Utilizamos HTML5 moderno para criar uma estrutura sólida e amigável para o Google (SEO), garantindo acessibilidade." },
+                    { title: "2. Estilização Responsiva (CSS)", desc: "Com CSS3 e Tailwind, garantimos que seu site seja visualmente atraente e funcione perfeitamente em celulares, tablets e computadores." },
+                    { title: "3. Interatividade Dinâmica (JavaScript)", desc: "Implementamos Javascript para menus, animações e formulários que proporcionam uma experiência de usuário (UX) fluida e engajadora." },
+                    { title: "4. Otimização e Deploy (Servidores)", desc: "Minificamos arquivos, configuramos bancos de dados e utilizamos servidores seguros para máxima velocidade e estabilidade." }
+                ],
+            },
+            'sistemas': {
+                steps: [
+                    { title: "1. Análise e Arquitetura", desc: "Mapeamos seu fluxo de trabalho, desenhando a lógica do sistema e a estrutura ideal de banco de dados para suas necessidades exclusivas." },
+                    { title: "2. Back-end Robusto", desc: "Desenvolvemos a 'inteligência' do sistema em linguagens seguras e eficientes, garantindo o processamento rápido e confiável de dados complexos." },
+                    { title: "3. Banco de Dados Seguro", desc: "Configuramos bancos de dados (SQL/NoSQL) com foco total em integridade, criptografia e redundância para proteger suas informações críticas." },
+                    { title: "4. Testes, Treinamento e Suporte", desc: "Realizamos testes de usabilidade e performance, fornecemos treinamento completo e suporte contínuo após a entrega." }
+                ],
+            },
+            'marca': {
+                steps: [
+                    { title: "1. Imersão e Briefing Estratégico", desc: "Mergulhamos na essência da sua empresa para entender seus valores, público-alvo e o posicionamento que você deseja alcançar no mercado." },
+                    { title: "2. Desenvolvimento do Conceito Visual", desc: "Esboçamos logotipos, elementos gráficos e a identidade visual que traduzem sua mensagem de forma única e memorável." },
+                    { title: "3. Definição de Voz e Personalidade", desc: "Definimos o tom de voz e a paleta de cores/fontes que despertarão as emoções certas, criando uma conexão autêntica com seu cliente." },
+                    { title: "4. Entrega do Manual da Marca", desc: "Fornecemos um guia completo de uso (Manual da Marca), garantindo que sua identidade seja aplicada de forma consistente em todas as plataformas." }
+                ],
+            }
+        };
+
+        function updateProcess(processKey) {
+            const data = processData[processKey];
+            const textContainer = document.getElementById('process-text-container');
+            
+            // Atualiza botões
+            ['sites', 'sistemas', 'marca'].forEach(key => {
+                const btn = document.getElementById(`proc-btn-${key}`);
+                if (key === processKey) {
+                    btn.classList.remove('bg-gray-700');
+                    btn.classList.add('bg-indigo-600', 'scale-105');
+                } else {
+                    btn.classList.add('bg-gray-700');
+                    btn.classList.remove('bg-indigo-600', 'scale-105');
+                }
+            });
+
+            // Efeito de Fade simples
+            textContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Constrói o HTML dos passos
+                let htmlContent = '';
+                data.steps.forEach((step) => {
+                    htmlContent += `
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center w-10 h-10 bg-indigo-900 text-indigo-300 font-bold rounded-full border border-indigo-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">${step.title}</h4>
+                                <p class="text-gray-300 text-sm leading-relaxed mt-1">${step.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                textContainer.innerHTML = htmlContent;
+                textContainer.style.opacity = '1';
+            }, 300);
+        }
+
+        // Inicialização
+        window.onload = function() {
+            document.getElementById('result-box').classList.add('opacity-0');
+            document.getElementById('welcome-message').classList.remove('hidden');
+            // Inicia a seção "Como Funciona" com Sites
+            updateProcess('sites');
+        }
+    </script>
+</body>
+</html>

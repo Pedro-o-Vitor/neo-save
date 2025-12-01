@@ -1,0 +1,80 @@
+:root{
+  --blue-dark:#052F66; /* azul escuro */
+  --blue-light:#1E6FB3; /* azul claro */
+  --black:#0b0b0b;
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --radius:12px;
+}
+
+/* Layout basics */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Arial, Helvetica, sans-serif;color:var(--black);background:var(--bg);-webkit-font-smoothing:antialiased}
+.container{max-width:1150px;margin:0 auto;padding:28px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand h1{font-family: 'Eurostile Bold Extended', Arial, sans-serif;font-size:18px;margin:0}
+.slogan{font-weight:700;color:var(--blue-light);margin:0}
+.logo{background:transparent}
+.nav a{margin-left:18px;text-decoration:none;color:var(--muted)}
+.nav a.btn-outline{padding:8px 12px;border:1px solid var(--blue-dark);border-radius:8px}
+.nav-toggle{display:none}
+
+/* Hero */
+.hero{background:linear-gradient(180deg, rgba(5,47,102,0.95), rgba(30,111,179,0.92));color:var(--bg);padding:64px 0;border-radius:16px;margin-top:18px}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+.hero-title{font-size:28px;margin:0 0 12px;font-family: 'Eurostile Bold Extended', Arial, sans-serif}
+.lead{opacity:0.95}
+.hero-ctas{margin-top:18px;display:flex;gap:12px}
+.btn-primary{background:var(--bg);color:var(--blue-dark);padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn-ghost{background:transparent;color:var(--bg);padding:12px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);text-decoration:none}
+.features-compact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;list-style:none;padding:0}
+.features-compact li{background:rgba(255,255,255,0.08);padding:6px 10px;border-radius:8px;font-size:13px}
+.device-mockup{background:var(--bg);color:var(--blue-dark);border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.25)}
+.device-mockup .screen{min-height:160px;display:flex;align-items:center;justify-content:center}
+
+/* Sections */
+.mv-section{display:flex;gap:18px;margin:36px 0}
+.mv-section .card{flex:1;background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.portfolio .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+.project-card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.cta-bar{background:linear-gradient(90deg,var(--blue-dark),var(--blue-light));color:var(--bg);padding:28px;border-radius:12px;margin:36px 0}
+
+/* Footer */
+.site-footer{background:#f8fafc;padding:28px;border-top:1px solid #e6eef8}
+.footer-grid{display:flex;justify-content:space-between;gap:16px}
+.copyright{text-align:center;padding:12px;color:var(--muted)}
+
+/* Utilities */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.btn-ghost{border:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .nav-toggle{display:block}
+  .portfolio .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .footer-grid{flex-direction:column}
+}
+
+/* subtle animations */
+.fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .6s forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* form */
+.contact-form{display:grid;gap:12px;max-width:640px}
+.contact-form input,.contact-form textarea{padding:12px;border-radius:8px;border:1px solid #dfe7f2}
+
+/* small header */
+.site-header.small{background:transparent;padding:10px 0}
+
+/* accessibility focus */
+a:focus,input:focus,button:focus{outline:3px solid rgba(30,111,179,0.18);outline-offset:2px}
+
+/* End of stylesheet */
+
+
+

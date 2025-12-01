@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-S - Contato</title>
+    
+    <!-- Inclui o Tailwind CSS para estilização fácil e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Inclui Font Awesome para ícones de redes sociais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animação para o efeito de Letreiro Digital (Glow Pulsante CONTÍNUO) */
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 5px rgba(79, 140, 255, 0.5), 0 0 8px rgba(79, 140, 255, 0.3); }
+            50% { text-shadow: 0 0 10px rgba(79, 140, 255, 0.9), 0 0 15px rgba(79, 140, 255, 0.6); }
+            100% { text-shadow: 0 0 5px rgba(79, 140, 255, 0.5), 0 0 8px rgba(79, 140, 255, 0.3); }
+        }
+        .marquee-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Estilos de Início para as Animações de Entrada (fora da viewport) */
+        .animate-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .animate-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .animate-in-active {
+            opacity: 1;
+            transform: translateX(0) translateY(0);
+        }
+
+        /* Estilo customizado para inputs */
+        .input-neon {
+            background-color: #1f2937; /* Gray-800 */
+            border: 1px solid #4f46e5; /* Indigo-600 */
+            color: white;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .input-neon:focus {
+            border-color: #a5b4fc; /* Indigo-300 */
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.5); /* Neon glow effect on focus */
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased bg-gradient-to-br from-gray-900 to-indigo-900 text-white">
+
+    <!-- CABEÇALHO -->
+    <header class="fixed top-0 left-0 w-full bg-gray-900/90 backdrop-blur-sm shadow-xl z-10 border-b border-indigo-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="text-2xl font-extrabold text-gray-800">
+                <a href="index.html" class="block">
+                    <img src="logooficial.png" 
+                         alt="Logotipo do Meu Site" 
+                         class="h-10 w-auto rounded-md shadow-lg shadow-indigo-500/30"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x40/cccccc/000000?text=Logo+Fallback';"
+                    />
+                </a>
+            </div>
+            <nav class="flex space-x-4">
+                <a href="index.html" class="text-white hover:text-indigo-300 font-medium px-3 py-2 rounded-lg transition duration-150 hover:bg-gray-800">Home</a>
+                <a href="Servicos.html" class="text-white hover:text-indigo-300 font-medium px-3 py-2 rounded-lg transition duration-150 hover:bg-gray-800">Serviços</a>
+                <a href="Sobrenos.html" class="text-white hover:text-indigo-300 font-medium px-3 py-2 rounded-lg transition duration-150 hover:bg-gray-800">Sobre Nós</a>
+                <a href="Contato.html" class="text-indigo-300 font-bold px-3 py-2 rounded-lg transition duration-150 bg-gray-800 border-b-2 border-indigo-500">Contato</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-8 min-h-screen">
+        
+        <!-- TÍTULO DE DESTAQUE (Glow Pulsante - Contínuo) -->
+        <section class="text-center mb-12">
+            <p class="text-xl text-indigo-400 font-semibold mb-2">Está na hora de dar um Save.</p>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 marquee-glow">
+                Venha falar conosco
+            </h1>
+            <p class="text-lg text-gray-300 max-w-4xl mx-auto">
+                Escolha o canal de comunicação mais conveniente para você. Nossa equipe está pronta para te atender.
+            </p>
+        </section>
+
+        <!-- SESSÃO PRINCIPAL: LAYOUT DIVIDIDO (Formulário à Direita, Opções à Esquerda) -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12 mt-10">
+            
+            <!-- COLUNA ESQUERDA: OPÇÕES DE CONTATO DIRETO (1/3 da largura em desktop) -->
+            <div class="lg:col-span-1 space-y-6 animate-in-left">
+                <h2 class="text-2xl font-bold text-white border-b border-indigo-600 pb-3 mb-4">Canais Diretos</h2>
+                
+                <!-- Card WhatsApp -->
+                <a href="https://wa.me/5511964590658" target="_blank" class="block p-5 bg-gray-800/80 rounded-xl border border-green-500/50 shadow-lg hover:shadow-green-500/20 transition duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-3xl text-green-400">
+                            <i class="fab fa-whatsapp"></i> <!-- Ícone WhatsApp -->
+                        </span>
+                        <div>
+                            <p class="text-lg font-bold text-white">WhatsApp</p>
+                            <p class="text-sm text-gray-400">(11) 96459-0658</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card Email -->
+                <a href="mailto:neos@gmail.com" class="block p-5 bg-gray-800/80 rounded-xl border border-indigo-500/50 shadow-lg hover:shadow-indigo-500/20 transition duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-3xl text-indigo-400">
+                            <i class="fas fa-envelope"></i> <!-- Ícone Email -->
+                        </span>
+                        <div>
+                            <p class="text-lg font-bold text-white">E-mail Comercial</p>
+                            <p class="text-sm text-gray-400">neos@gmail.com</p>
+                        </div>
+                    </div>
+                </a>
+
+                <h2 class="text-2xl font-bold text-white border-b border-indigo-600 pb-3 mb-4 pt-4">Nossas Redes</h2>
+
+                <!-- Card Instagram -->
+                <a href="#" target="_blank" class="block p-5 bg-gray-800/80 rounded-xl border border-pink-500/50 shadow-lg hover:shadow-pink-500/20 transition duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-3xl text-pink-400">
+                            <i class="fab fa-instagram"></i> <!-- Ícone Instagram -->
+                        </span>
+                        <div>
+                            <p class="text-lg font-bold text-white">Instagram</p>
+                            <p class="text-sm text-gray-400">@Neo-S.oficial</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card Facebook -->
+                <a href="#" target="_blank" class="block p-5 bg-gray-800/80 rounded-xl border border-blue-500/50 shadow-lg hover:shadow-blue-500/20 transition duration-300 hover:scale-[1.02]">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-3xl text-blue-400">
+                            <i class="fab fa-facebook-f"></i> <!-- Ícone Facebook -->
+                        </span>
+                        <div>
+                            <p class="text-lg font-bold text-white">Facebook</p>
+                            <p class="text-sm text-gray-400">/Neo-S</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- COLUNA DIREITA: FORMULÁRIO DE CONTATO (2/3 da largura em desktop) -->
+            <div class="lg:col-span-2 bg-gray-800/80 p-8 md:p-12 rounded-3xl border border-indigo-700/50 shadow-2xl animate-in-right">
+                <h2 class="text-3xl font-bold text-white mb-8 border-b border-indigo-600 pb-4">Envie um Formulário Detalhado</h2>
+                
+                <form action="#" method="POST" class="space-y-6">
+                    <!-- Nome -->
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Seu Nome Completo</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full px-4 py-3 rounded-xl input-neon placeholder-gray-500">
+                    </div>
+                    
+                    <!-- Email e Telefone/WhatsApp em linha -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Seu E-mail</label>
+                            <input type="email" id="email" name="email" required
+                                   class="w-full px-4 py-3 rounded-xl input-neon placeholder-gray-500">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-300 mb-1">Seu Telefone / WhatsApp</label>
+                            <input type="tel" id="phone" name="phone" required
+                                   class="w-full px-4 py-3 rounded-xl input-neon placeholder-gray-500">
+                        </div>
+                    </div>
+
+                    <!-- Assunto -->
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-300 mb-1">Assunto da Mensagem</label>
+                        <input type="text" id="subject" name="subject" required
+                               class="w-full px-4 py-3 rounded-xl input-neon placeholder-gray-500"
+                               placeholder="Ex: Orçamento para Novo Site, Dúvida Técnica, Parceria">
+                    </div>
+
+                    <!-- Mensagem -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Detalhes do Projeto / Mensagem</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  class="w-full px-4 py-3 rounded-xl input-neon placeholder-gray-500"></textarea>
+                    </div>
+
+                    <!-- Botão de Envio -->
+                    <div>
+                        <button type="submit" 
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 rounded-xl transition duration-300 transform hover:scale-[1.01] shadow-lg shadow-indigo-500/40">
+                            Enviar Solicitação para Neo-S
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-gray-900 border-t border-indigo-700/50 pt-12 pb-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-indigo-800 pb-8 mb-8">
+                <div class="space-y-4">
+                    <img src="logooficial.png" alt="Logo" class="h-10 w-auto rounded-md" onerror="this.onerror=null; this.src='https://placehold.co/120x40/cccccc/000000?text=Logo+Fallback';"/>
+                    <p class="text-xl font-extrabold text-indigo-400 marquee-glow">Dá um Save</p>
+                    <p class="text-gray-400 text-sm">© 2024 Neo-S.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Navegação</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-indigo-400">Home</a></li>
+                        <li><a href="Servicos.html" class="text-gray-400 hover:text-indigo-400">Serviços</a></li>
+                        <li><a href="Sobrenos.html" class="text-gray-400 hover:text-indigo-400">Sobre Nós</a></li>
+                        <li><a href="Contato.html" class="text-indigo-400 font-semibold">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Fale Conosco</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-2"><a href="mailto:Neos@gmail.com" class="text-gray-400 hover:text-indigo-400 text-sm">Neos@gmail.com</a></div>
+                        <div class="flex items-center space-x-2"><a href="tel:+5511964590658" class="text-gray-400 hover:text-indigo-400 text-sm">(11) 96459-0658</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Siga-nos</h4>
+                    <div class="flex space-x-4">
+                       <!-- Ícone Facebook atualizado -->
+                       <a href="#" class="text-gray-400 hover:text-blue-500"><i class="fab fa-facebook-f text-2xl"></i></a>
+                       <!-- Ícone Instagram atualizado -->
+                       <a href="#" class="text-gray-400 hover:text-pink-500"><i class="fab fa-instagram text-2xl"></i></a>
+                       <!-- Ícone WhatsApp atualizado -->
+                       <a href="#" class="text-gray-400 hover:text-green-500"><i class="fab fa-whatsapp text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm mt-4">Desenvolvido com 💜 por Neo-S.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer para animações de entrada que se repetem ao rolar
+        const animateOnScroll = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Quando entra na viewport, ativa a animação (estado final)
+                    entry.target.classList.add('animate-in-active');
+                } else {
+                    // Quando sai da viewport, reseta o elemento para o estado inicial (preparado para animar novamente)
+                    entry.target.classList.remove('animate-in-active');
+                }
+            });
+        };
+
+        const options = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.1 // 10% da seção visível para ativar
+        };
+
+        const observer = new IntersectionObserver(animateOnScroll, options);
+
+        // Observar elementos com as classes de animação
+        document.querySelectorAll('.animate-in-left, .animate-in-right').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+</body>
+</html>
